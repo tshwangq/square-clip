@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>BTCUSDT 剪贴板同步</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b0e11; color: #eaecef; }
+    .wrap { max-width: 540px; margin: 0 auto; }
+    .hdr { padding: 12px 14px; background: #181a20; border: 1px solid #2b3139; border-radius: 12px; margin-bottom: 12px; }
+    .hdr h1 { margin: 0 0 6px 0; font-size: 18px; color: #f0b90b; }
+    .meta { font-size: 13px; color: #848e9c; }
+    .tip { margin-top: 8px; font-size: 12px; color: #b7bdc6; line-height: 1.5; }
+    .chart { width: 100%; border-radius: 10px; border: 1px solid #2b3139; margin-bottom: 12px; display: block; }
+    .card { background: #181a20; border: 1px solid #2b3139; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .badge { font-size: 12px; font-weight: 700; color: #848e9c; letter-spacing: 0.5px; }
+    .copy-btn { flex: 1; max-width: 240px; height: 48px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 700; background: #f0b90b; color: #0b0e11; cursor: pointer; }
+    .copy-btn.done { background: #0ecb81; color: #0b0e11; }
+    .body { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 14px; line-height: 1.55; color: #eaecef; background: #0b0e11; padding: 10px; border-radius: 8px; border: 1px solid #2b3139; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <h1>BTCUSDT | Draft #2</h1>
+      <div class="meta">现价 46730.71 · 2026-12-11 17:15 CST</div>
+      <div class="tip">建议按「神评3 → 神评2 → 神评1 → 主帖」顺序点复制，4 条都会留在手机输入法剪贴板历史里，主帖排最顶上。</div>
+    </header>
+    <img class="chart" src="./latest.png" alt="Kline Chart" />
+    
+      <section class="card">
+        <div class="card-head">
+          <span class="badge">POST</span>
+          <button class="copy-btn" data-idx="0" onclick="copyItem(0, this)">复制主帖</button>
+        </div>
+        <pre class="body">$BTC 现价在46,730.7附近磨蹭，24h跌了2.7%，现货成交额13.93亿美元。1小时图上刚站回MA7（46,656.3），但上方MA24（47,302.6）压着，整体还是震荡格局。现在情绪偏空，虽然有CFTC和裕信银行的利好消息，但盘面还没走强。多空分水岭看46,211.5的24h支撑，守住还有机会去摸47,302.6甚至48,823.6；一旦放量跌破46,211.5，下方就得去44,849.6找支撑了。这位置你们是准备挂单接针，还是等站稳MA24再动手？</pre>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <span class="badge">COMMENT 1</span>
+          <button class="copy-btn" data-idx="1" onclick="copyItem(1, this)">复制神评 1</button>
+        </div>
+        <pre class="body">1小时刚站上46,656的MA7，但上面47,302的MA24压得挺死，没放量突破前先当震荡做。</pre>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <span class="badge">COMMENT 2</span>
+          <button class="copy-btn" data-idx="2" onclick="copyItem(2, this)">复制神评 2</button>
+        </div>
+        <pre class="body">24h现货成交13.9亿刀不算特别放量，情绪虽然偏空但348个KOL还在喊抄底，小心消息面反复拉扯。</pre>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <span class="badge">COMMENT 3</span>
+          <button class="copy-btn" data-idx="3" onclick="copyItem(3, this)">复制神评 3</button>
+        </div>
+        <pre class="body">46,211.5是这波日内防守线，真要放量跌破就别硬扛了，直接看44,849.6附近再说。</pre>
+      </section>
+  </div>
+  <script>
+    const ITEMS = ["$BTC 现价在46,730.7附近磨蹭，24h跌了2.7%，现货成交额13.93亿美元。1小时图上刚站回MA7（46,656.3），但上方MA24（47,302.6）压着，整体还是震荡格局。现在情绪偏空，虽然有CFTC和裕信银行的利好消息，但盘面还没走强。多空分水岭看46,211.5的24h支撑，守住还有机会去摸47,302.6甚至48,823.6；一旦放量跌破46,211.5，下方就得去44,849.6找支撑了。这位置你们是准备挂单接针，还是等站稳MA24再动手？", "1小时刚站上46,656的MA7，但上面47,302的MA24压得挺死，没放量突破前先当震荡做。", "24h现货成交13.9亿刀不算特别放量，情绪虽然偏空但348个KOL还在喊抄底，小心消息面反复拉扯。", "46,211.5是这波日内防守线，真要放量跌破就别硬扛了，直接看44,849.6附近再说。"];
+    async function copyItem(idx, btn) {
+      const txt = ITEMS[idx] || "";
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const prev = btn.dataset.orig || btn.textContent;
+      btn.dataset.orig = prev;
+      btn.textContent = "已复制 ✓";
+      btn.classList.add("done");
+      setTimeout(() => { btn.textContent = prev; btn.classList.remove("done"); }, 2500);
+    }
+  </script>
+</body>
+</html>
